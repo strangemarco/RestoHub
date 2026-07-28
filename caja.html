@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja - RestoHub</title>
+    <!-- Google Fonts: Inter & Courier Prime (for ticket) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/caja.css">
+    <script src="assets/js/services/settings.service.js"></script>
+</head>
+<body class="bg-body-tertiary">
+    
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar Container -->
+        <div id="sidebar-container"></div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper" class="w-100">
+            <!-- Navbar Container -->
+            <div id="navbar-container"></div>
+            
+            <!-- Main Content Area -->
+            <div class="container-fluid p-4" id="main-content">
+                
+                <h1 class="h3 text-body-emphasis fw-bold mb-4"><i class="bi bi-cash-coin me-2 text-primary"></i>Punto de Cobro</h1>
+                
+                <div class="row g-4 h-100 pb-4">
+                    
+                    <!-- Left Column: List of tables to pay -->
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-body border-0 py-3">
+                                <h5 class="mb-0 fw-bold">Mesas Pendientes</h5>
+                            </div>
+                            <div class="card-body p-0 custom-scrollbar" id="mesas-cobrar-list" style="max-height: calc(100vh - 200px); overflow-y: auto;">
+                                <!-- Table items will go here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Ticket Preview -->
+                    <div class="col-md-7 col-lg-8">
+                        <div class="card border-0 shadow-sm h-100 bg-body-secondary" id="ticket-container-wrapper">
+                            <div class="card-body d-flex flex-column align-items-center justify-content-center" id="empty-ticket-state">
+                                <i class="bi bi-receipt fs-1 text-muted opacity-50 mb-3"></i>
+                                <h5 class="text-muted">Selecciona una mesa para ver su cuenta</h5>
+                            </div>
+
+                            <!-- Ticket Section (Hidden by default) -->
+                            <div class="card-body d-none p-4 pb-0 d-flex flex-column" id="active-ticket-state">
+                                
+                                <div class="row flex-grow-1">
+                                    <!-- Visual Ticket -->
+                                    <div class="col-lg-6 d-flex justify-content-center mb-4 mb-lg-0">
+                                        <div class="ticket-preview shadow">
+                                            <div class="text-center mb-3">
+                                                <h4 class="fw-bold mb-0">RestoHub</h4>
+                                                <small>Av. Principal #123</small><br>
+                                                <small>Tel: 555-0123</small>
+                                            </div>
+                                            <div class="ticket-divider"></div>
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span>Mesa <span id="ticket-mesa-num">0</span></span>
+                                                <span id="ticket-date">00/00/0000</span>
+                                            </div>
+                                            <div class="ticket-divider"></div>
+                                            
+                                            <div class="ticket-items mb-3" id="ticket-items-list">
+                                                <!-- items go here -->
+                                            </div>
+                                            
+                                            <div class="ticket-divider"></div>
+                                            <div class="d-flex justify-content-between fs-5 fw-bold mt-2">
+                                                <span>TOTAL</span>
+                                                <span id="ticket-total">$0.00</span>
+                                            </div>
+                                            <div class="text-center mt-4">
+                                                <small>¡Gracias por su preferencia!</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Payment Actions -->
+                                    <div class="col-lg-6 d-flex flex-column justify-content-between">
+                                        <div>
+                                            <h4 class="fw-bold mb-4">Método de Pago</h4>
+                                            
+                                            <!-- Payment Options -->
+                                            <div class="d-grid gap-3">
+                                                <input type="radio" class="btn-check" name="payMethod" id="pay-cash" autocomplete="off" checked>
+                                                <label class="btn btn-outline-primary text-start p-3 fw-bold fs-5 d-flex justify-content-between align-items-center" for="pay-cash">
+                                                    <span><i class="bi bi-cash me-3"></i>Efectivo</span>
+                                                    <i class="bi bi-check-circle-fill check-icon fs-4"></i>
+                                                </label>
+
+                                                <input type="radio" class="btn-check" name="payMethod" id="pay-qr" autocomplete="off">
+                                                <label class="btn btn-outline-primary text-start p-3 fw-bold fs-5 d-flex justify-content-between align-items-center" for="pay-qr">
+                                                    <span><i class="bi bi-qr-code-scan me-3"></i>Pago QR / Transferencia</span>
+                                                    <i class="bi bi-check-circle-fill check-icon fs-4"></i>
+                                                </label>
+                                            </div>
+
+                                            <div class="mt-4 alert alert-info d-flex align-items-center">
+                                                <i class="bi bi-info-circle-fill me-3 fs-4"></i>
+                                                <span>Monto exacto a cobrar: <strong class="fs-5" id="summary-total">$0.00</strong></span>
+                                            </div>
+                                        </div>
+
+                                        <button class="btn btn-success btn-lg w-100 py-3 fw-bold shadow mt-4" id="btn-procesar-pago">
+                                            <i class="bi bi-printer me-2"></i> Procesar Pago e Imprimir
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Data Simulation -->
+    <script src="assets/js/data/mesas.js"></script>
+    
+    <!-- Layout Components -->
+    <script src="assets/js/components/navbar.js"></script>
+    <script src="assets/js/components/sidebar.js"></script>
+    
+    <!-- Services -->
+    <script src="assets/js/services/mesas.service.js"></script>
+    <script src="assets/js/services/pedidos.service.js"></script>
+    
+    <!-- App & Page Logic -->
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/caja.page.js"></script>
+</body>
+</html>
+
+

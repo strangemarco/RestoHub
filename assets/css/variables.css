@@ -1,0 +1,26 @@
+:root {
+    /* Color Palette - Premium Look */
+    --primary-color: #ff6b6b; /* Vibrant coral/red for food app */
+    --primary-hover: #fa5252;
+    --secondary-color: #4ecdc4;
+    --dark-color: #2b2d42;
+    --light-color: #f8f9fa;
+    --bg-color: #f4f6f9;
+    --text-main: #333333;
+    --text-muted: #6c757d;
+    --border-color: #e9ecef;
+    --success-color: #20c997;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    
+    /* Shadows */
+    --shadow-sm: 0 .125rem .25rem rgba(0,0,0,.075);
+    --shadow-md: 0 .5rem 1rem rgba(0,0,0,.15);
+    --shadow-lg: 0 1rem 3rem rgba(0,0,0,.175);
+    
+    /* Typography */
+    --font-family: 'Inter', sans-serif;
+    
+    /* Transitions */
+    --transition-speed: 0.3s;
+}

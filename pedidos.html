@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Pedidos - RestoHub</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pedidos.css">
+    <script src="assets/js/services/settings.service.js"></script>
+</head>
+<body class="bg-body-tertiary">
+    
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar Container -->
+        <div id="sidebar-container"></div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper" class="w-100">
+            <!-- Navbar Container -->
+            <div id="navbar-container"></div>
+            
+            <!-- Main Content Area -->
+            <div class="container-fluid p-4" id="main-content">
+                
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h3 text-body-emphasis fw-bold">Tablero de Pedidos</h1>
+                    <button class="btn btn-primary shadow-sm" onclick="window.location.href='menu.html'">
+                        <i class="bi bi-plus-lg me-2"></i>Nuevo Pedido
+                    </button>
+                </div>
+
+                <!-- Kanban Board -->
+                <div class="row kanban-board">
+                    
+                    <!-- Column: Pendiente -->
+                    <div class="col-md-4 kanban-column">
+                        <div class="kanban-header border-warning text-warning">
+                            <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history me-2"></i>Pendientes</h5>
+                            <span class="badge bg-warning rounded-pill text-dark" id="count-pendiente">0</span>
+                        </div>
+                        <div class="kanban-body" id="col-pendiente">
+                            <!-- Order cards will go here -->
+                        </div>
+                    </div>
+
+                    <!-- Column: En Preparación -->
+                    <div class="col-md-4 kanban-column">
+                        <div class="kanban-header border-primary text-primary">
+                            <h5 class="mb-0 fw-bold"><i class="bi bi-fire me-2"></i>En Preparación</h5>
+                            <span class="badge bg-primary rounded-pill" id="count-preparacion">0</span>
+                        </div>
+                        <div class="kanban-body" id="col-preparacion">
+                            <!-- Order cards will go here -->
+                        </div>
+                    </div>
+
+                    <!-- Column: Listo para entregar -->
+                    <div class="col-md-4 kanban-column">
+                        <div class="kanban-header border-success text-success">
+                            <h5 class="mb-0 fw-bold"><i class="bi bi-check-circle me-2"></i>Listos</h5>
+                            <span class="badge bg-success rounded-pill" id="count-listo">0</span>
+                        </div>
+                        <div class="kanban-body" id="col-listo">
+                            <!-- Order cards will go here -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Data Simulation -->
+    <script src="assets/js/data/mesas.js"></script>
+    
+    <!-- Layout Components -->
+    <script src="assets/js/components/navbar.js"></script>
+    <script src="assets/js/components/sidebar.js"></script>
+    
+    <!-- Order Components -->
+    <script src="assets/js/components/order-card.js"></script>
+    
+    <!-- Services -->
+    <script src="assets/js/services/mesas.service.js"></script>
+    <script src="assets/js/services/pedidos.service.js"></script>
+    
+    <!-- App & Page Logic -->
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/pages/pedidos.page.js"></script>
+</body>
+</html>
+
+

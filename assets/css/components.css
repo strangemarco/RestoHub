@@ -1,0 +1,80 @@
+/* Sidebar Styles */
+#sidebar-container {
+    width: 250px;
+    background-color: var(--dark-color);
+    color: white;
+    min-height: 100vh;
+    transition: all var(--transition-speed);
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+}
+
+.sidebar-heading {
+    padding: 1.5rem 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    letter-spacing: -0.5px;
+}
+
+.list-group-item-sidebar {
+    background-color: transparent;
+    color: rgba(255,255,255,0.7);
+    border: none;
+    padding: 1rem 1.5rem;
+    transition: all var(--transition-speed);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.list-group-item-sidebar i {
+    font-size: 1.2rem;
+}
+
+.list-group-item-sidebar:hover, 
+.list-group-item-sidebar.active {
+    background-color: rgba(255,255,255,0.05);
+    color: white;
+    border-left: 4px solid var(--primary-color);
+}
+
+/* Navbar Styles */
+.navbar-custom {
+    background-color: var(--bs-body-bg);
+    box-shadow: var(--shadow-sm);
+    padding: 0.8rem 1.5rem;
+    z-index: 999;
+}
+
+.btn-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--bs-body-color);
+    cursor: pointer;
+    padding: 0;
+}
+
+.btn-toggle:focus {
+    outline: none;
+}
+
+/* Toggled state for mobile */
+#wrapper.toggled #sidebar-container {
+    margin-left: -250px;
+}
+
+@media (max-width: 768px) {
+    #sidebar-container {
+        margin-left: -250px;
+        position: absolute;
+    }
+    #wrapper.toggled #sidebar-container {
+        margin-left: 0;
+    }
+}
