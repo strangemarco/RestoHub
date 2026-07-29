@@ -53,11 +53,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2000);
     });
 
-    // Real-time theme preview (optional)
+    // Real-time theme preview and autosave
     document.getElementsByName('themeRadio').forEach(radio => {
         radio.addEventListener('change', (e) => {
             if (e.target.checked) {
+                // Apply visually
                 SettingsService.applyTheme(e.target.value);
+                
+                // Autosave just the theme so it persists even if they don't click Save
+                const currentSettings = SettingsService.getSettings();
+                currentSettings.theme = e.target.value;
+                SettingsService.saveSettings(currentSettings);
             }
         });
     });
